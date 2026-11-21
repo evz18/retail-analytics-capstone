@@ -2,7 +2,7 @@
 
 An end-to-end retail analytics project integrating **machine learning, cloud data engineering, SQL, business intelligence, and model deployment** across four e-commerce datasets.
 
-The project examines four stages of the retail lifecycle:
+The project examines different datasets for four stages of the retail lifecycle:
 
 - **Amazon Reviews 2023:** Product popularity and demand
 - **Instacart Market Basket Analysis:** Repeat purchasing behavior
