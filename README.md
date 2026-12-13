@@ -42,7 +42,7 @@ The project combines Python-based exploratory analysis and machine learning with
 - GitHub
 - VS Code
 
-## Live Machine Learning Application
+## Live Machine Learning Web Application
 
 ### Olist Customer Satisfaction Predictor
 
