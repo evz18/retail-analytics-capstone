@@ -57,9 +57,9 @@ The application loads a saved scikit-learn pipeline containing preprocessing and
 
 [View Application Source Code](streamlit_app/)
 
-## Capstone Reports
+## Capstone Report
 
-The capstone includes two reports written for different audiences.
+The capstone includes two reports in one document written for different audiences.
 
 - **Technical Report** — Documents data preparation, feature engineering, model development, evaluation, and analytical results.
 - **Non-Technical Report** — Summarizes business findings, practical implications, limitations, and recommendations for retail and logistics managers.
