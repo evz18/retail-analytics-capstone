@@ -64,7 +64,7 @@ The capstone includes two reports written for different audiences.
 - **Technical Report** — Documents data preparation, feature engineering, model development, evaluation, and analytical results.
 - **Non-Technical Report** — Summarizes business findings, practical implications, limitations, and recommendations for retail and logistics managers.
 
-[View Full Capstone Report (PDF)](capstone_report/capstone_report.pdf)
+[View Full Capstone Report (PDF)](capstone_report/Final_Integrated_CapstoneReport.pdf)
 
 The Technical Report begins on page 1 and the Non-Technical Report begins on page 30.
 
@@ -166,23 +166,15 @@ The trained model was deployed through the [live Streamlit application](https://
 
 ### Azure Analytics Pipeline
 
-```mermaid
-flowchart TD
-    A[Retail Datasets] --> B[Azure Blob Storage]
-    B --> C[Azure Data Factory]
-    C --> D[Synapse SQL]
-    D --> E[Power BI]
-```
+**Retail Datasets → Azure Blob Storage → Azure Data Factory → Parquet → Synapse SQL → Power BI**
+
+Azure Data Factory processes and standardizes source files for SQL analysis and Power BI reporting.
 
 ### Machine Learning Workflow
 
-```mermaid
-flowchart TD
-    A[Data Preparation] --> B[Feature Engineering]
-    B --> C[Model Training and Evaluation]
-    C --> D[Saved Model Pipeline]
-    D --> E[Streamlit App]
-```
+**Python → EDA → Feature Engineering → Model Training → Evaluation → Saved Pipeline → Streamlit**
+
+The trained scikit-learn pipeline is deployed through Streamlit for interactive customer satisfaction predictions.
 Power BI supports descriptive business analytics, while the Streamlit application provides interactive customer satisfaction predictions.
 
 ## Power BI Dashboards
