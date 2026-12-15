@@ -1,114 +1,189 @@
 # Retail Analytics Capstone
 
-An end-to-end retail analytics project integrating **machine learning, cloud data engineering, SQL, business intelligence, and model deployment** across four e-commerce datasets.
+**Boston University | M.S. in Data Science | December 2026**
+
+An end-to-end retail analytics project integrating machine learning, cloud data engineering, SQL, business intelligence, and model deployment across four retail datasets.
 
 The project examines different datasets for four stages of the retail lifecycle:
 
-- **Amazon Reviews 2023:** Product popularity and demand
-- **Instacart Market Basket Analysis:** Repeat purchasing behavior
-- **US E-Commerce 2020:** Order profitability
-- **Olist E-Commerce:** Post-purchase customer satisfaction
+- **Amazon Reviews 2023**: Product popularity and demand
+- **Instacart Market Basket Analysis**: Repeat purchasing behavior
+- **US E-Commerce 2020**: Order profitability
+- **Olist E-Commerce**: Post-purchase customer satisfaction
 
-The project combines Python-based exploratory analysis and machine learning with an Azure data pipeline, curated SQL views, interactive Power BI dashboards, and a deployed Streamlit prediction application.
 
-## Technology Stack
+## Project Showcase
 
-### Data Science & Machine Learning
-- Python
-- pandas / NumPy
-- scikit-learn
-- Matplotlib / Seaborn
-- Jupyter Notebooks
+- [Live Olist Prediction App](https://olist-satisfaction-predictor.streamlit.app/)
+- [Technical & Non-Technical Capstone Reports](capstone_report/Final_Integrated_CapstoneProject.pdf)
+- [Power BI Dashboard Documentation](powerbi/README.md)
+- [Azure Data Engineering Documentation](azure/README.md)
+- [SQL Scripts](sql/)
 
-### Cloud & Data Engineering
-- Azure Blob Storage
-- Azure Data Factory
-- Azure Synapse Serverless SQL
-- Parquet
-- SQL
+## Project Highlights
 
-### Business Intelligence
-- Power BI
-- DAX
-- Power Query
+- Analyzed four retail datasets spanning product performance, purchasing behavior, profitability, and customer satisfaction.
+- Developed supervised and unsupervised machine learning models using scikit-learn.
+- Built reusable Azure Data Factory pipelines for data ingestion and processing.
+- Created curated analytical views using Azure Synapse Serverless SQL.
+- Developed interactive Power BI dashboards for business reporting.
+- Deployed a customer satisfaction prediction application using Streamlit.
+- Completed technical and non-technical reports with modeling results and business recommendations.
 
-### Application Development & Deployment
-- Streamlit
-- joblib
-- Streamlit Community Cloud
-
-### Version Control & Development
-- Git
-- GitHub
-- VS Code
-
-## Live Machine Learning Web Application
+## Live Prediction Application
 
 ### Olist Customer Satisfaction Predictor
 
-**[Launch Interactive Streamlit App](https://olist-satisfaction-predictor.streamlit.app/)** (best in Google Chrome)
+[Launch Interactive Streamlit App](https://olist-satisfaction-predictor.streamlit.app/)
 
-![Olist Customer Satisfaction Predictor](streamlit_app/images/olist_prediction_app.png)
+[![Olist Customer Satisfaction Predictor](streamlit_app/images/olist_prediction_app.png)](https://olist-satisfaction-predictor.streamlit.app/)
 
-A deployed machine learning application that estimates the probability of a positive customer review based on order characteristics, delivery performance, payment information, and customer location.
+The application estimates the probability of a positive customer review using order characteristics, delivery performance, payment information, and customer location.
 
 Users can adjust 11 input features and generate predictions through an interactive interface.
 
-**Application details:**
-- **Model:** HistGradientBoostingClassifier
-- **Test ROC-AUC:** 0.706
-- **Test Accuracy:** 82.3%
-- **Test F1 Score:** 0.897
-- **Framework:** Streamlit
-- **Deployment:** Streamlit Community Cloud
+| Model Detail | Result |
+|---|---|
+| Model | HistGradientBoostingClassifier |
+| Test ROC-AUC | 0.706 |
+| Test Accuracy | 82.3% |
+| Test F1 Score | 0.897 |
+| Framework | Streamlit |
+| Deployment | Streamlit Community Cloud |
 
-The application loads a saved scikit-learn pipeline containing both preprocessing and the trained classification model, allowing predictions without retraining.
+The application loads a saved scikit-learn pipeline containing preprocessing and the trained classification model, allowing predictions without retraining.
 
-Because the model uses actual delivery information, predictions apply to **post-delivery customer satisfaction** rather than pre-purchase outcomes.
+**Prediction scope:** The model uses actual delivery information, so predictions apply to post-delivery customer satisfaction.
 
 [View Application Source Code](streamlit_app/)
 
+## Capstone Reports
+
+The capstone includes two reports written for different audiences.
+
+- **Technical Report** — Documents data preparation, feature engineering, model development, evaluation, and analytical results.
+- **Non-Technical Report** — Summarizes business findings, practical implications, limitations, and recommendations for retail and logistics managers.
+
+[View Full Capstone Report (PDF)](capstone_report/capstone_report.pdf)
+
+The Technical Report begins on page 1 and the Non-Technical Report begins on page 30.
+
+## Technology Stack
+
+| Area | Technologies |
+|---|---|
+| Data Science | Python, pandas, NumPy, scikit-learn |
+| Visualization | Matplotlib, Seaborn |
+| Cloud Storage | Azure Blob Storage |
+| Data Engineering | Azure Data Factory, Parquet |
+| SQL Analytics | Azure Synapse Serverless SQL |
+| Business Intelligence | Power BI, DAX, Power Query |
+| Deployment | Streamlit, joblib, Streamlit Community Cloud |
+| Development | Jupyter Notebooks, Git, GitHub, VS Code |
+
+## Datasets
+
+The project examines four datasets representing different stages of the retail lifecycle.
+
+| Dataset | Business Problem | Prediction Target |
+|---|---|---|
+| Amazon Reviews 2023 | Product popularity | Popular vs. less popular products |
+| Instacart Market Basket Analysis | Repeat purchasing | Reordered vs. non-reordered products |
+| US E-Commerce 2020 | Order profitability | Profitable vs. unprofitable transactions |
+| Olist E-Commerce | Customer satisfaction | Positive vs. non-positive reviews |
+
+## Machine Learning Results
+
+Multiple supervised and unsupervised learning algorithms were evaluated across the four datasets.
+
+### Selected Model Performance
+
+| Dataset | Business Problem | Model | Performance |
+|---|---|---|---|
+| Amazon | Product Popularity | Random Forest | ROC-AUC: **0.694** |
+| Amazon | Rating Count Regression | Gradient Boosting | R²: **0.227** |
+| Instacart | Product Reordering | Random Forest | ROC-AUC: **0.631** |
+| US E-Commerce | Profitability Classification | Logistic Regression | ROC-AUC: **0.943** |
+| US E-Commerce | Profit Regression | Random Forest | R²: **0.730** |
+| Olist | Customer Satisfaction | HistGradientBoosting | ROC-AUC: **0.706** |
+
+### Modeling Methods
+
+- Logistic Regression
+- Linear Regression
+- K-Nearest Neighbors
+- Support Vector Machines
+- Decision Trees
+- Random Forests
+- Gradient Boosting
+- K-Means Clustering
+- Hierarchical Agglomerative Clustering
+- DBSCAN
+
+### Amazon — Product Popularity
+
+The Amazon analysis examined whether product characteristics could explain and predict popularity.
+
+- Average product rating was the dominant Random Forest feature, accounting for approximately **88% of feature importance**.
+- Gradient Boosting achieved **R² = 0.227** for rating-count regression, compared with **R² = 0.114** for Linear Regression.
+- Clustering identified groups of products based on rating, price, and customer engagement characteristics.
+
+The results suggest that customer ratings provide useful information for identifying popular products. Additional demand indicators could improve prediction.
+
+### Instacart — Repeat Purchasing
+
+The Instacart analysis examined whether product and order characteristics could predict reordering behavior.
+
+- Random Forest achieved approximately **0.631 ROC-AUC**.
+- Reorder rates increased among customers with more extensive purchase histories.
+- Products added earlier in shopping carts were more frequently reordered.
+
+Additional customer-level behavioral features could improve the model's ability to predict repeat purchases.
+
+### US E-Commerce — Profitability
+
+The US E-Commerce analysis examined order profitability and geographic purchasing patterns.
+
+- Logistic Regression achieved approximately **0.943 ROC-AUC** for profitability classification.
+- Approximately **81% of observations were profitable**, providing context for interpreting classification performance.
+- Random Forest achieved approximately **R² = 0.730** for profit regression, compared with **R² = 0.220** for Linear Regression.
+- Regional and category-level analysis revealed substantial differences in total profitability.
+
+The regression results suggest that nonlinear relationships are useful for modeling profit.
+
+### Olist — Customer Satisfaction
+
+The Olist analysis examined whether order, delivery, payment, product, and geographic characteristics could predict positive customer reviews.
+
+- HistGradientBoosting achieved approximately **0.706 ROC-AUC**.
+- Delivery time and number of items were among the informative predictive features.
+- On-time deliveries were strongly associated with positive customer reviews.
+- Larger orders generally exhibited lower positive-review rates.
+
+The trained model was deployed through the [live Streamlit application](https://olist-satisfaction-predictor.streamlit.app/).
+
 ## Project Architecture
 
-The project integrates cloud data engineering, business intelligence, and machine learning into two complementary analytical workflows.
+### Azure Analytics Pipeline
 
-**Cloud Analytics Pipeline**
-
-```text
-Raw Retail Data
-       ↓
-Azure Blob Storage
-       ↓
-Azure Data Factory
-       ↓
-Processed Parquet
-       ↓
-Azure Synapse Serverless SQL
-       ↓
-Curated Analytics Views
-       ↓
-Power BI Dashboards
+```mermaid
+flowchart TD
+    A[Retail Datasets] --> B[Azure Blob Storage]
+    B --> C[Azure Data Factory]
+    C --> D[Synapse SQL]
+    D --> E[Power BI]
 ```
 
-**Machine Learning Workflow**
+### Machine Learning Workflow
 
-```text
-Python / pandas
-       ↓
-Exploratory Data Analysis
-       ↓
-Feature Engineering
-       ↓
-Model Training & Evaluation
-       ↓
-Saved Scikit-learn Pipeline
-       ↓
-Streamlit Application
-       ↓
-Cloud Deployment
+```mermaid
+flowchart TD
+    A[Data Preparation] --> B[Feature Engineering]
+    B --> C[Model Training and Evaluation]
+    C --> D[Saved Model Pipeline]
+    D --> E[Streamlit App]
 ```
-
-The Power BI dashboards support descriptive business analytics, while the Streamlit application provides an interactive interface for individual customer satisfaction predictions.
+Power BI supports descriptive business analytics, while the Streamlit application provides interactive customer satisfaction predictions.
 
 ## Power BI Dashboards
 
@@ -135,102 +210,35 @@ Analyzes Olist customer satisfaction and Instacart repeat purchasing behavior.
 
 **Key Insights**
 
-- On-time/early Olist deliveries had an **80.6% positive-review rate**, compared with **34.6% for late deliveries**.
+- On-time or early Olist deliveries had an **80.6% positive-review rate**, compared with **34.6% for late deliveries**.
 - Positive-review rates generally declined as order size increased.
 - Instacart reorder rates increased from approximately **31.6% for customer orders 1–5** to **78.9% for orders 21+**.
 - Products added earlier in the shopping cart had higher reorder rates.
 - Dairy & Eggs, Beverages, and Produce were among the departments with the highest reorder rates.
 
-**Dashboard Features**
+### Dashboard Features
+
 - Interactive slicers for region, product category, and customer state
-- KPI cards displaying profitability, product ratings, satisfaction, and reorder behavior
+- KPI cards for profitability, ratings, satisfaction, and reordering
 - DAX measures and calculated columns
 - Cross-filtering and interactive visualizations
-- Direct integration with curated Azure Synapse SQL views through Power BI Import mode
+- Power BI Import mode using curated Azure Synapse SQL views
 
-See [Power BI Documentation](powerbi/README.md) for additional details.
-
-## Machine Learning Results
-
-Multiple supervised and unsupervised learning algorithms were evaluated across the four datasets, including:
-
-- Logistic and Linear Regression
-- K-Nearest Neighbors
-- Support Vector Machines
-- Decision Trees and Random Forests
-- Gradient Boosting
-- K-Means Clustering
-- Hierarchical Agglomerative Clustering
-- DBSCAN
-
-### Selected Model Performance
-
-| Dataset | Business Problem | Model | Performance |
-|---|---|---|---|
-| Amazon | Product Popularity | Random Forest | ROC-AUC: **0.694** |
-| Amazon | Rating Count Regression | Gradient Boosting | R²: **0.227** |
-| Instacart | Product Reordering | Random Forest | ROC-AUC: **0.631** |
-| US E-Commerce | Profitability Classification | Logistic Regression | ROC-AUC: **0.943** |
-| US E-Commerce | Profit Regression | Random Forest | R²: **0.73** |
-| Olist | Customer Satisfaction | HistGradientBoosting | ROC-AUC: **0.706** |
-
-### Amazon — Product Popularity
-
-The Amazon analysis examined whether product characteristics could explain and predict popularity.
-
-- Average product rating was the dominant Random Forest feature, accounting for approximately **88% of feature importance**.
-- Gradient Boosting improved rating-count regression performance to **R² = 0.227**, compared with **R² = 0.114** for Linear Regression.
-- Clustering identified groups of products based on rating, price, and customer engagement characteristics.
-
-These findings suggest that product popularity contains meaningful nonlinear relationships and that customer rating information is particularly informative.
-
-### Instacart — Repeat Purchasing
-
-The Instacart analysis examined whether product and order characteristics could predict reordering behavior.
-
-- Random Forest achieved approximately **0.631 ROC-AUC**.
-- Reordering was the most difficult of the four classification problems.
-- Descriptive analysis identified higher reorder rates among customers with more extensive purchase histories.
-- Products added earlier in shopping carts were more frequently reordered.
-
-The results suggest that additional customer-level behavioral information may improve reorder prediction.
-
-### US E-Commerce — Profitability
-
-The US E-Commerce analysis examined order profitability and geographic purchasing patterns.
-
-- Logistic Regression achieved approximately **0.943 ROC-AUC** for profitability classification.
-- Approximately **81% of observations were profitable**, providing important context for interpreting classification performance.
-- Random Forest achieved approximately **R² = 0.73** for profit regression, compared with approximately **R² = 0.22** for Linear Regression.
-- Regional and category-level analysis revealed substantial differences in total profitability.
-
-The improvement from Linear Regression to Random Forest suggests that nonlinear relationships are important for predicting profit.
-
-### Olist — Customer Satisfaction
-
-The Olist analysis examined whether order, delivery, payment, product, and geographic characteristics could predict positive customer reviews.
-
-- HistGradientBoosting achieved approximately **0.706 ROC-AUC**.
-- Delivery time and number of items were among the most informative predictive features.
-- On-time delivery was strongly associated with positive customer reviews.
-- Larger orders generally exhibited lower positive-review rates.
-- Geographic differences were observed, although delivery performance was more informative for individual-level prediction.
-
-The trained HistGradientBoosting pipeline was subsequently deployed through Streamlit.
+[View Power BI Documentation](powerbi/README.md)
 
 ## Azure Data Engineering
 
-The cloud data-engineering workflow ingests and standardizes retail data for downstream SQL analysis and business intelligence.
+The cloud data engineering workflow ingests and standardizes retail data for downstream SQL analysis and business intelligence.
 
 ### Data Ingestion
 
-- Preserved original source files in **Azure Blob Storage**.
-- Used **Azure Data Factory** to orchestrate ingestion and conversion.
-- Implemented parameterized datasets and **ForEach** activities for reusable multi-file processing.
-- Converted Olist and Instacart CSV source files into Parquet.
+- Preserved original source files in Azure Blob Storage.
+- Used Azure Data Factory to orchestrate ingestion and conversion.
+- Implemented parameterized datasets and ForEach activities for reusable multi-file processing.
+- Converted Olist and Instacart CSV files into Parquet.
 - Converted US E-Commerce CSV data into Parquet with standardized column names.
-- Retained Amazon source files in their existing Parquet format to avoid unnecessary processing.
-- Used Managed Identity and RBAC for secure Azure resource access.
+- Retained Amazon source files in their existing Parquet format.
+- Used Managed Identity and role-based access control for Azure resource access.
 
 ### Pipeline Features
 
@@ -242,20 +250,20 @@ The cloud data-engineering workflow ingests and standardizes retail data for dow
 - Managed Identity authentication
 - Pipeline validation and debugging
 
-See [Azure Pipeline Documentation](azure/README.md) for implementation details.
+[View Azure Pipeline Documentation](azure/README.md)
 
 ## Synapse SQL Analytics Layer
 
-**Azure Synapse Serverless SQL** provides the analytical layer between cloud storage and Power BI.
+Azure Synapse Serverless SQL provides the analytical layer between cloud storage and Power BI.
 
-The SQL workflow includes:
+### SQL Workflow
 
-- Querying external Parquet files using `OPENROWSET`
-- Standardizing data types using `CAST` and `TRY_CAST`
-- Joining relational datasets across Olist and Instacart
-- Aggregating records to appropriate analytical grains
-- Creating reusable curated views
-- Executing business queries for profitability, popularity, satisfaction, and reordering
+- Query external Parquet files using `OPENROWSET`.
+- Standardize data types using `CAST` and `TRY_CAST`.
+- Join relational datasets across Olist and Instacart.
+- Aggregate records to the appropriate analytical level.
+- Create reusable curated views.
+- Execute business queries for profitability, popularity, satisfaction, and reordering.
 
 ### Curated Views
 
@@ -268,47 +276,65 @@ The SQL workflow includes:
 
 These views provide standardized data for Power BI reporting.
 
-See the [SQL Scripts](sql/) for implementation details.
+[View SQL Scripts](sql/)
 
-## Cross-Dataset Insights
+## Key Business Findings
 
-Several broader findings emerged across the retail lifecycle:
+- **Product popularity** — Amazon product ratings were informative for identifying popular products.
+- **Repeat purchasing** — Instacart reorder rates increased substantially with customer order history.
+- **Profitability** — US E-Commerce profitability varied by product category and geographic region.
+- **Customer satisfaction** — Olist orders delivered on time had substantially higher positive-review rates.
 
-- **Different retail problems required different predictors and models.** No single algorithm or feature set performed best across popularity, reordering, profitability, and satisfaction.
+### Business Recommendations
 
-- **Nonlinear relationships were common.** Tree-based and boosting models frequently improved upon linear baselines.
-
-- **Historical purchasing behavior was associated with repeat purchasing.** Instacart reorder rates increased substantially with customer order history.
-
-- **Profitability varied by category and geography.** US E-Commerce analysis identified Technology and the West as leading contributors to total profit.
-
-- **Fulfillment performance was strongly associated with satisfaction.** Olist orders delivered on time had substantially higher positive-review rates.
-
-Overall, the project demonstrates how data science, cloud engineering, and business intelligence can support decisions across merchandising, customer retention, pricing, and fulfillment.
+- **Merchandising** — Prioritize highly rated products with demonstrated demand and test promotions before expanding inventory.
+- **Inventory planning** — Maintain appropriate stock levels for frequently reordered products, particularly in departments with strong repeat purchasing.
+- **Pricing** — Review the profitability of heavily discounted transactions and establish category-specific discount guidelines.
+- **Fulfillment** — Monitor delivery performance and investigate sellers, carriers, or regions with frequent delays.
 
 ## Limitations & Future Improvements
 
-While the project demonstrates an end-to-end retail analytics workflow, several opportunities remain for further development:
+- **Improve predictive performance** — Incorporate additional customer-level and historical behavioral features, particularly for Instacart and Olist.
+- **Expand dataset coverage** — Use larger, more representative samples where feasible.
+- **Evaluate model reliability** — Assess probability calibration, class imbalance, and performance across customer segments.
+- **Automate data workflows** — Extend Azure pipelines with scheduled ingestion, data quality checks, and automated dashboard refreshes.
+- **Monitor deployed models** — Add prediction logging, data drift monitoring, and periodic model evaluation.
 
-- **Improve predictive performance:** Incorporate additional customer-level and historical behavioral features, particularly for Instacart reorder prediction and Olist customer satisfaction.
-- **Expand dataset coverage:** Use larger, more representative samples of the Amazon and Instacart datasets to improve generalizability and reduce sampling limitations.
-- **Evaluate model reliability:** Assess probability calibration, class imbalance, and performance across customer segments to better understand how predictions would perform in practice.
-- **Automate data workflows:** Extend the Azure pipeline to support scheduled ingestion, data quality checks, and automated dashboard refreshes.
-- **Monitor deployed models:** Add prediction logging, data drift monitoring, and periodic model evaluation to support ongoing reliability.
+## Run the Prediction App Locally
 
+### 1. Clone the Repository
+
+Clone this repository using its GitHub URL and open the project directory in your terminal.
+
+### 2. Install Dependencies
+
+From the repository root, run
+
+```bash
+python -m pip install -r streamlit_app/requirements.txt
+```
+
+### 3. Launch Streamlit
+
+```bash
+python -m streamlit run streamlit_app/app.py
+```
+
+The application should open in your browser.
+
+The saved model pipeline is included in the application directory.
 
 ## Repository Structure
 
 ```text
 retail-analytics-capstone/
 ├── amazon/
-│   └── amazon_analysis.ipynb
 ├── instacart/
-│   └── instacart_analysis.ipynb
 ├── us_ecommerce/
-│   └── us_ecommerce_analysis.ipynb
 ├── olist/
-│   └── Olist_dataset.ipynb
+├── capstone_report/
+│   ├── README.md
+│   └── capstone_report.pdf
 ├── azure/
 │   └── README.md
 ├── sql/
@@ -330,20 +356,16 @@ retail-analytics-capstone/
 ├── streamlit_app/
 │   ├── app.py
 │   ├── olist_satisfaction_model.joblib
-│   └── requirements.txt
+│   ├── requirements.txt
+│   └── images/
+│       └── olist_prediction_app.png
 ├── .gitignore
 └── README.md
 ```
 
-## Project Status
+## Author
 
-- [x] Exploratory data analysis
-- [x] Feature engineering
-- [x] Machine learning and model evaluation
-- [x] Azure data ingestion pipeline
-- [x] Synapse Serverless SQL analytics layer
-- [x] Interactive Power BI dashboards
-- [x] Streamlit machine learning application
-- [x] Cloud deployment
+**Eric Zhang, M.S., DPT, CSCS**
 
-**[Try the Live Olist Satisfaction Predictor](https://olist-satisfaction-predictor.streamlit.app/)**
+Master of Science in Data Science — Boston University  
+Doctor of Physical Therapy — Boston University
