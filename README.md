@@ -64,7 +64,7 @@ The capstone includes two reports written for different audiences.
 - **Technical Report** — Documents data preparation, feature engineering, model development, evaluation, and analytical results.
 - **Non-Technical Report** — Summarizes business findings, practical implications, limitations, and recommendations for retail and logistics managers.
 
-[View Full Capstone Report (PDF)](capstone_report/Final_Integrated_CapstoneReport.pdf)
+[View Full Capstone Report (PDF)](capstone_report/Final_Integrated_CapstoneProject.pdf)
 
 The Technical Report begins on page 1 and the Non-Technical Report begins on page 30.
 
